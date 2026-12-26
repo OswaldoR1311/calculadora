@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div id="previous-operand" class="previous-operand"></div>
+            <div id="current-operand" class="current-operand">0</div>
+        </div>
+        <div class="buttons">
+            <!-- Fila 1: Funciones Especiales -->
+            <button class="btn function" onclick="clearDisplay()">AC</button>
+            <button class="btn function" onclick="deleteNumber()">DEL</button>
+            <button class="btn function" onclick="appendOperator('%')">%</button>
+            <button class="btn operator" onclick="appendOperator('/')">÷</button>
+
+            <!-- Fila 2: Científicas 1 -->
+            <button class="btn scientific" onclick="calculateScientific('sqrt')">√</button>
+            <button class="btn scientific" onclick="appendOperator('**')">^</button>
+            <button class="btn scientific" onclick="calculateScientific('sin')">sin</button>
+            <button class="btn operator" onclick="appendOperator('*')">×</button>
+
+            <!-- Fila 3: Científicas 2 y Números -->
+            <button class="btn scientific" onclick="calculateScientific('cos')">cos</button>
+            <button class="btn" onclick="appendNumber('7')">7</button>
+            <button class="btn" onclick="appendNumber('8')">8</button>
+            <button class="btn" onclick="appendNumber('9')">9</button>
+
+            <!-- Fila 4: Científicas 3 y Números -->
+            <button class="btn scientific" onclick="calculateScientific('tan')">tan</button>
+            <button class="btn" onclick="appendNumber('4')">4</button>
+            <button class="btn" onclick="appendNumber('5')">5</button>
+            <button class="btn" onclick="appendNumber('6')">6</button>
+
+            <!-- Fila 5: Operadores y Números -->
+            <button class="btn operator" onclick="appendOperator('-')">-</button>
+            <button class="btn" onclick="appendNumber('1')">1</button>
+            <button class="btn" onclick="appendNumber('2')">2</button>
+            <button class="btn" onclick="appendNumber('3')">3</button>
+
+            <!-- Fila 6: Operadores y Números -->
+            <button class="btn operator" onclick="appendOperator('+')">+</button>
+            <button class="btn" onclick="appendNumber('0')">0</button>
+            <button class="btn" onclick="appendNumber('.')">.</button>
+            <button class="btn equal" onclick="compute()">=</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
