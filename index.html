@@ -7,49 +7,88 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display">
-            <div id="previous-operand" class="previous-operand"></div>
-            <div id="current-operand" class="current-operand">0</div>
+    <main class="workspace" aria-label="Calculadora científica y reloj">
+        <div class="bezel">
+            <div class="display" role="status" aria-live="polite" aria-atomic="true">
+                <div id="previous-operand" class="previous-operand"></div>
+                <div id="current-operand" class="current-operand">0</div>
+            </div>
+            <aside class="clock" aria-label="Reloj digital">
+                <time id="clock-time" class="clock-time" aria-live="off">--:--:--</time>
+                <div id="clock-date" class="clock-date">--</div>
+            </aside>
         </div>
+
+        <div class="toolbar">
+            <button class="tool-btn" id="copy-btn" onclick="copyResult()" title="Copiar resultado">Copiar</button>
+            <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+            <button class="tool-btn" id="history-toggle" onclick="toggleHistory()" title="Mostrar/ocultar historial">Historial</button>
+        </div>
+
+        <div id="history-panel" class="history-panel hidden">
+            <div class="history-header">
+                <span>Historial</span>
+                <button class="tool-btn small" onclick="clearHistory()">Limpiar</button>
+            </div>
+            <ul id="history-list" class="history-list">
+                <li class="history-empty">Sin cálculos aún</li>
+            </ul>
+        </div>
+
         <div class="buttons">
-            <!-- Fila 1: Funciones Especiales -->
-            <button class="btn function" onclick="clearDisplay()">AC</button>
-            <button class="btn function" onclick="deleteNumber()">DEL</button>
-            <button class="btn function" onclick="appendOperator('%')">%</button>
-            <button class="btn operator" onclick="appendOperator('/')">÷</button>
+            <!-- Fila 1: Científicas -->
+            <button class="btn scientific" data-action="sin" onclick="appendFunction('sin')">sin</button>
+            <button class="btn scientific" data-action="cos" onclick="appendFunction('cos')">cos</button>
+            <button class="btn scientific" data-action="tan" onclick="appendFunction('tan')">tan</button>
+            <button class="btn scientific" data-action="log" onclick="appendFunction('log')">log</button>
 
-            <!-- Fila 2: Científicas 1 -->
-            <button class="btn scientific" onclick="calculateScientific('sqrt')">√</button>
-            <button class="btn scientific" onclick="appendOperator('**')">^</button>
-            <button class="btn scientific" onclick="calculateScientific('sin')">sin</button>
-            <button class="btn operator" onclick="appendOperator('*')">×</button>
+            <!-- Fila 2: Científicas / constantes -->
+            <button class="btn scientific" data-action="ln" onclick="appendFunction('ln')">ln</button>
+            <button class="btn scientific" data-action="pi" onclick="appendConstant('pi')">π</button>
+            <button class="btn scientific" data-action="e" onclick="appendConstant('e')">e</button>
+            <button class="btn scientific" data-action="inv" onclick="applyInverse()">1/x</button>
 
-            <!-- Fila 3: Científicas 2 y Números -->
-            <button class="btn scientific" onclick="calculateScientific('cos')">cos</button>
-            <button class="btn" onclick="appendNumber('7')">7</button>
-            <button class="btn" onclick="appendNumber('8')">8</button>
-            <button class="btn" onclick="appendNumber('9')">9</button>
+            <!-- Fila 3: Potencias / utilidades -->
+            <button class="btn scientific" data-action="sqrt" onclick="appendFunction('sqrt')">√</button>
+            <button class="btn scientific" data-action="sq" onclick="applySquare()">x²</button>
+            <button class="btn scientific" data-action="pow" onclick="appendOperator('^')">xʸ</button>
+            <button class="btn function" data-action="percent" onclick="applyPercent()">%</button>
 
-            <!-- Fila 4: Científicas 3 y Números -->
-            <button class="btn scientific" onclick="calculateScientific('tan')">tan</button>
-            <button class="btn" onclick="appendNumber('4')">4</button>
-            <button class="btn" onclick="appendNumber('5')">5</button>
-            <button class="btn" onclick="appendNumber('6')">6</button>
+            <!-- Fila 4: Paréntesis y edición -->
+            <button class="btn function" data-action="(" onclick="appendParenthesis('(')">(</button>
+            <button class="btn function" data-action=")" onclick="appendParenthesis(')')">)</button>
+            <button class="btn function" data-action="del" onclick="deleteNumber()">DEL</button>
+            <button class="btn function" data-action="clear" onclick="clearDisplay()">AC</button>
 
-            <!-- Fila 5: Operadores y Números -->
-            <button class="btn operator" onclick="appendOperator('-')">-</button>
-            <button class="btn" onclick="appendNumber('1')">1</button>
-            <button class="btn" onclick="appendNumber('2')">2</button>
-            <button class="btn" onclick="appendNumber('3')">3</button>
+            <!-- Fila 5 -->
+            <button class="btn" data-value="7" onclick="appendNumber('7')">7</button>
+            <button class="btn" data-value="8" onclick="appendNumber('8')">8</button>
+            <button class="btn" data-value="9" onclick="appendNumber('9')">9</button>
+            <button class="btn operator" data-value="/" onclick="appendOperator('/')">÷</button>
 
-            <!-- Fila 6: Operadores y Números -->
-            <button class="btn operator" onclick="appendOperator('+')">+</button>
-            <button class="btn" onclick="appendNumber('0')">0</button>
-            <button class="btn" onclick="appendNumber('.')">.</button>
-            <button class="btn equal" onclick="compute()">=</button>
+            <!-- Fila 6 -->
+            <button class="btn" data-value="4" onclick="appendNumber('4')">4</button>
+            <button class="btn" data-value="5" onclick="appendNumber('5')">5</button>
+            <button class="btn" data-value="6" onclick="appendNumber('6')">6</button>
+            <button class="btn operator" data-value="*" onclick="appendOperator('*')">×</button>
+
+            <!-- Fila 7 -->
+            <button class="btn" data-value="1" onclick="appendNumber('1')">1</button>
+            <button class="btn" data-value="2" onclick="appendNumber('2')">2</button>
+            <button class="btn" data-value="3" onclick="appendNumber('3')">3</button>
+            <button class="btn operator" data-value="-" onclick="appendOperator('-')">-</button>
+
+            <!-- Fila 8 -->
+            <button class="btn function" data-action="sign" onclick="toggleSign()">+/-</button>
+            <button class="btn" data-value="0" onclick="appendNumber('0')">0</button>
+            <button class="btn" data-value="." onclick="appendNumber('.')">.</button>
+            <button class="btn operator" data-value="+" onclick="appendOperator('+')">+</button>
+
+            <!-- Fila 9 -->
+            <button class="btn equal" data-action="equals" onclick="compute()">=</button>
         </div>
-    </div>
+        <p class="keyboard-hint">Teclado: números, + - * / ^ ( ) . | Enter = | Backspace borrar | Esc limpiar</p>
+    </main>
     <script src="app.js"></script>
 </body>
 </html>

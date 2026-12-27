@@ -1,8 +1,22 @@
+:root {
+    --chasis: #1e262e;
+    --vidrio: #0f151a;
+    --tecla: #3a444d;
+    --tecla-cientifica: #2b343c;
+    --control: #c6ccd0;
+    --acento: #f29f3d;
+    --senal: #66d9c2;
+    --texto: #e7edf0;
+    --texto-suave: #8fa1ae;
+    --sans: 'Avenir Next', 'Segoe UI', 'Ubuntu', system-ui, sans-serif;
+    --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'DejaVu Sans Mono', Consolas, monospace;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--sans);
 }
 
 body {
@@ -11,41 +25,197 @@ body {
     align-items: center;
     min-height: 100vh;
     background: radial-gradient(circle, #2c3e50, #000000);
-    height: 100vh;
+    padding: 16px;
 }
 
-.calculator {
+.workspace {
     width: 100%;
-    max-width: 400px;
-    background-color: #333;
+    max-width: 470px;
+    background-color: var(--chasis);
     padding: 20px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.bezel {
+    background-color: var(--vidrio);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .display {
-    background-color: #222;
-    color: white;
-    padding: 20px;
-    text-align: right;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    min-height: 100px;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 92px;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
-    word-wrap: break-word;
+    justify-content: flex-end;
+    gap: 4px;
+    text-align: right;
+    padding-right: 16px;
     word-break: break-all;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .previous-operand {
-    color: #aaa;
-    font-size: 1.2rem;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    min-height: 1.2em;
 }
 
 .current-operand {
-    font-size: 2.5rem;
-    font-weight: bold;
+    color: var(--texto);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.current-operand.error {
+    color: #ff8a80;
+    font-size: 1.5rem;
+}
+
+.clock {
+    flex: 0 0 168px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    text-align: right;
+}
+
+.clock-time {
+    color: var(--senal);
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.clock-date {
+    color: var(--texto-suave);
+    font-size: 0.78rem;
+    line-height: 1.25;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.tool-btn {
+    background: var(--tecla-cientifica);
+    color: var(--control);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: filter 0.12s, transform 0.08s;
+}
+
+.tool-btn:hover {
+    filter: brightness(1.15);
+}
+
+.tool-btn:active {
+    transform: translateY(1px);
+}
+
+.tool-btn.small {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+}
+
+.btn:focus-visible,
+.tool-btn:focus-visible {
+    outline: 2px solid var(--senal);
+    outline-offset: 2px;
+}
+
+.copy-feedback {
+    flex: 1;
+    font-size: 0.8rem;
+    color: var(--senal);
+    min-height: 1em;
+}
+
+.history-panel {
+    background: #141b21;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.history-panel.hidden {
+    display: none;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--control);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.history-item {
+    padding: 8px 10px;
+    background: #232c34;
+    border-radius: 6px;
+    color: var(--texto);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.history-item:hover {
+    background: #2d3842;
+}
+
+.history-item .expr {
+    color: var(--texto-suave);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+}
+
+.history-item .res {
+    font-family: var(--mono);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.history-empty {
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    padding: 6px 2px;
+    font-style: italic;
 }
 
 .buttons {
@@ -55,56 +225,157 @@ body {
 }
 
 .btn {
-    padding: 15px;
-    font-size: 1.2rem;
+    padding: 14px 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
     border: none;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.38);
     border-radius: 10px;
     cursor: pointer;
-    background-color: #555;
-    color: white;
-    transition: background-color 0.2s;
-}
-
-.btn:active {
-    transform: scale(0.95);
+    background-color: var(--tecla);
+    color: var(--texto);
+    transition: filter 0.12s, transform 0.08s;
+    user-select: none;
 }
 
 .btn:hover {
-    background-color: #666;
+    filter: brightness(1.1);
 }
 
-.operator {
-    background-color: #ff9500;
-}
-
-.operator:hover {
-    background-color: #ffaa33;
-}
-
-.function {
-    background-color: #a5a5a5;
-    color: black;
+.btn:active,
+.btn.key-active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
 }
 
 .scientific {
-    background-color: #444;
-    font-size: 1rem;
+    background-color: var(--tecla-cientifica);
+    color: #b7c4cc;
+    font-size: 0.95rem;
+}
+
+.function {
+    background-color: var(--control);
+    color: var(--chasis);
+    font-weight: 600;
+}
+
+.operator {
+    background-color: var(--acento);
+    color: var(--chasis);
+    font-weight: 600;
 }
 
 .equal {
-    background-color: #ff9500;
-    grid-column: span 1;
+    background-color: var(--acento);
+    color: var(--chasis);
+    grid-column: span 4;
+    font-size: 1.35rem;
+    font-weight: 600;
+    padding: 15px;
 }
 
-/* Responsivo para móviles */
-@media (max-width: 400px) {
-    .calculator {
-        height: 100vh;
-        max-width: 100%;
-        border-radius: 0;
+.keyboard-hint {
+    margin-top: 12px;
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* El reloj pasa a una franja sobre la lectura de la calculadora */
+@media (max-width: 760px) {
+    .bezel {
+        flex-direction: column;
     }
-    
+
+    .clock {
+        order: -1;
+        flex: none;
+        border-left: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 0 0 10px;
+        margin-bottom: 12px;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+    }
+
+    .clock-time {
+        font-size: 1.45rem;
+    }
+
+    .clock-date {
+        font-size: 0.85rem;
+    }
+
+    .display {
+        min-height: 84px;
+        padding-right: 0;
+    }
+
+    .current-operand {
+        font-size: 2.15rem;
+        letter-spacing: -0.03em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .workspace {
+        max-width: none;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bezel {
+        margin-bottom: 12px;
+    }
+
+    .buttons {
+        gap: 8px;
+        flex: 1;
+        grid-auto-rows: 1fr;
+    }
+
     .btn {
-        padding: 20px 10px;
+        padding: 12px 6px;
+        font-size: 1.05rem;
+    }
+
+    .scientific {
+        font-size: 0.92rem;
+    }
+
+    .keyboard-hint {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .btn {
+        padding: 10px 4px;
+        font-size: 0.95rem;
+    }
+    .scientific {
+        font-size: 0.85rem;
+    }
+    .clock-time {
+        font-size: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .tool-btn,
+    .history-item {
+        transition: none;
     }
 }
